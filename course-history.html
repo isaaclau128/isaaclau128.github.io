@@ -81,7 +81,8 @@
                     </div>
                 </div>
                 <div class="excel-sheet">
-                    <input type="radio" name="semester-tab" id="semester-fall-2026" checked>
+                    <input type="radio" name="semester-tab" id="semester-winter-2026" checked>
+                    <input type="radio" name="semester-tab" id="semester-fall-2026">
                     <input type="radio" name="semester-tab" id="semester-spring-2025">
                     <input type="radio" name="semester-tab" id="semester-winter-2025">
                     <input type="radio" name="semester-tab" id="semester-fall-2025">
@@ -94,8 +95,26 @@
                         <div class="excel-row-headers" aria-hidden="true"></div>
 
                         <div class="semester-panels">
+                        <section class="semester-panel panel-winter-2026">
+                            <h3>Winter 2026-2027 <span class="current-semester-tag">Current Semester</span></h3>
+                            <div class="semester">
+                                <div class="course"><span class="course-name">ISOM2400 - Global Information Infrastructure and Policy (3)</span></div>
+                                <div class="course"><span class="course-name">ISOM4010 - Digital Business Strategy: Harnessing Platform, Crowd, and Machine (3)</span></div>
+                            </div>
+                        </section>
+
+                        <!--
+                        <section class="semester-panel panel-spring-2026">
+                            <h3>Spring 2026-2027</h3>
+                            <div class="semester">
+                                <div class="course"><span class="course-name">DUMMY1001 - Dummy Course 1 (3)</span></div>
+                                <div class="course"><span class="course-name">DUMMY1002 - Dummy Course 2 (3)</span></div>
+                            </div>
+                        </section>
+                        -->
+
                         <section class="semester-panel panel-fall-2026">
-                            <h3>Fall 2026-2027 (Provisional) <span class="current-semester-tag">Current Semester</span></h3>
+                            <h3>Fall 2026-2027 (Provisional)</h3>
                             <div class="semester">
                                 <div class="course"><span class="course-name">ECON2123 - Macroeconomics (3)</span></div>
                                 <div class="course"><span class="course-name">ELEC2350 - Introduction to Computer Organization and Design (4)</span></div>
@@ -207,7 +226,8 @@
                     </div>
 
                     <div class="excel-tabs" role="tablist" aria-label="Semester tabs">
-                        <label class="excel-tab excel-tab-active" for="semester-fall-2026">Fall 2026-2027</label>
+                        <label class="excel-tab" for="semester-winter-2026">Winter 2026-2027</label>
+                        <label class="excel-tab" for="semester-fall-2026">Fall 2026-2027</label>
                         <label class="excel-tab" for="semester-spring-2025">Spring 2025-2026</label>
                         <label class="excel-tab" for="semester-winter-2025">Winter 2025-2026</label>
                         <label class="excel-tab" for="semester-fall-2025">Fall 2025-2026</label>

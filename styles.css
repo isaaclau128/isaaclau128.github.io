@@ -1546,6 +1546,7 @@ body:not(.theme-light) .theme-toggle:hover {
 #semester-spring-2024:checked ~ .excel-grid-area .panel-spring-2024,
 #semester-winter-2024:checked ~ .excel-grid-area .panel-winter-2024,
 #semester-fall-2024:checked ~ .excel-grid-area .panel-fall-2024,
+#semester-winter-2026:checked ~ .excel-grid-area .panel-winter-2026,
 #semester-fall-2026:checked ~ .excel-grid-area .panel-fall-2026,
 #semester-spring-2025:checked ~ .excel-grid-area .panel-spring-2025 {
     display: block;
@@ -1560,6 +1561,7 @@ body:not(.theme-light) .theme-toggle:hover {
     display: none;
 }
 
+#semester-winter-2026:checked ~ .excel-tabs label[for="semester-winter-2026"],
 #semester-fall-2026:checked ~ .excel-tabs label[for="semester-fall-2026"],
 #semester-spring-2025:checked ~ .excel-tabs label[for="semester-spring-2025"],
 #semester-winter-2025:checked ~ .excel-tabs label[for="semester-winter-2025"],
