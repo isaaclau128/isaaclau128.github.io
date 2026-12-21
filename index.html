@@ -4,25 +4,23 @@
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <meta name="description" content="Meet Isaac Lau Tsz Hin, a computer engineering and business student at HKUST, musician and software developer.">
     <title>Isaac Lau Tsz Hin - Personal Portfolio</title>
     <link rel="stylesheet" href="styles.css">
     <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
-    <link href="https://fonts.googleapis.com/css2?family=Space+Grotesk:wght@500;700&family=Inter:wght@400;500;600;700&family=JetBrains+Mono:wght@400;600&family=Fraunces:ital,wght@0,600;1,600&display=swap" rel="stylesheet">
+    <link href="https://fonts.googleapis.com/css2?family=Space+Grotesk:wght@500;700&family=Inter:wght@400;500;600;700&family=JetBrains+Mono:wght@400;600&display=swap" rel="stylesheet">
+    <script src="portfolio.js" defer></script>
 </head>
-
-<body>
+<body id="top" data-theme="light">
     <script>
-        (() => {
-            const saved = localStorage.getItem('theme');
-            const isLight = saved !== 'dark';
-            document.body.classList.toggle('theme-light', isLight);
-        })();
+        try {
+            if (localStorage.getItem('theme') === 'dark') document.body.dataset.theme = 'dark';
+        } catch {}
     </script>
-    <!-- Navigation -->
     <nav class="navbar">
         <div class="container">
             <a class="logo" href="#home"><span class="logo-bracket">&lt;</span>Isaac Lau Tsz Hin<span class="logo-bracket">/&gt;</span><span class="logo-cursor">_</span></a>
-            <button id="nav-toggle" class="nav-toggle" aria-label="Toggle navigation menu" aria-expanded="false">
+            <button id="nav-toggle" class="nav-toggle" aria-label="Toggle navigation menu" aria-expanded="false" aria-controls="nav-actions" hidden>
                 <span></span><span></span><span></span>
             </button>
             <div class="nav-actions" id="nav-actions">
@@ -34,279 +32,126 @@
                     <li><a href="#projects">Projects</a></li>
                     <li><a href="#skills">Skills</a></li>
                 </ul>
-                <button id="theme-toggle" class="theme-toggle" aria-label="Toggle color theme">🌙 Dark</button>
+                <button hidden id="theme-toggle" class="theme-toggle" aria-label="Toggle color theme"><svg viewBox="0 0 24 24" width="20" height="20" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true">
+                    <path class="moon" d="M21 13A9 9 0 0 1 11 3a9 9 0 1 0 10 10Z"/>
+                    <g class="sun"><circle cx="12" cy="12" r="4"/><path d="M12 1v3m0 16v3M1 12h3m16 0h3M4 4l2 2m12 12 2 2M4 20l2-2M18 6l2-2"/></g>
+                </svg></button>
             </div>
         </div>
     </nav>
-
-    <!-- Hero Section -->
-    <section id="home" class="hero">
-        <div class="container">
-            <div class="hero-content">
-                <div class="hero-wrapper">
-                    <div class="hero-text">
-                        <h1>Hi, I'm Isaac.<span class="hero-greeting-subline">Nice to meet you!</span></h1>
-                        <!-- 
-                        <p class="subtitle">Technology Enthusiast</p>
-                        
-                        <p class="subtitle">Student at the Hong Kong University of Science and Technology</p>
-                        <p class="description">Dual Degree Program in Technology and Management - Class of 2029</p>
-                        <p class="description">BEng in Computer Engineering with an Extended Major in Digital Media and Creative Arts</p>
-                        <p class="description">BBA in Business Administration (Undeclared Major)</p>
-                        -->
-                        <!-- <a href="#contact" class="btn btn-primary">Get In Touch</a> -->
-                        <div class="tech-terminal" role="group" aria-label="Terminal introduction">
-                            <div class="tech-terminal-titlebar">
-                                <span class="word-window-controls" aria-hidden="true">
-                                    <span class="word-dot word-dot-close"></span>
-                                    <span class="word-dot word-dot-minimize"></span>
-                                    <span class="word-dot word-dot-zoom"></span>
-                                </span>
-                                <span class="tech-terminal-title">zsh — isaac@hkust</span>
-                            </div>
-                            <div class="tech-terminal-body">
-                                <pre id="terminal-output"></pre><span class="tech-terminal-cursor">&#9608;</span>
-                            </div>
-                        </div>
-                        <script>
-                            (function () {
-                                const lines = [
-                                    '$ whoami',
-                                    '> computer engineer  \u00d7  business professional  \u00d7  musician',
-                                    '$ cat focus.txt',
-                                    '> developing, shipping and composing 24/7'
-                                ];
-                                const output = document.getElementById('terminal-output');
-                                let lineIndex = 0;
-                                let charIndex = 0;
-
-                                function typeNext() {
-                                    if (lineIndex >= lines.length) {
-                                        return;
-                                    }
-                                    const currentLine = lines[lineIndex];
-                                    output.textContent += currentLine.charAt(charIndex);
-                                    charIndex += 1;
-                                    if (charIndex < currentLine.length) {
-                                        setTimeout(typeNext, 28);
-                                    } else {
-                                        output.textContent += '\n';
-                                        lineIndex += 1;
-                                        charIndex = 0;
-                                        setTimeout(typeNext, 380);
-                                    }
-                                }
-
-                                typeNext();
-                            })();
-                        </script>
-                        <div class="hero-links">
-                            <a class="hero-link" href="mailto:isaac.lautszhin@gmail.com" target="_blank"
-                                aria-label="Email Isaac Lau Tsz Hin">
-                                <i class="fas fa-envelope" aria-hidden="true"></i>
-                                <span>Email</span>
-                            </a>
-                            <a class="hero-link" href="https://github.com/isaaclau128" target="_blank"
-                                aria-label="Isaac Lau Tsz Hin on GitHub">
-                                <i class="fab fa-github" aria-hidden="true"></i>
-                                <span>GitHub</span>
-                            </a>
-                            <a class="hero-link" href="https://www.linkedin.com/in/lautszhinisaac"
-                                target="_blank" aria-label="Isaac Lau Tsz Hin on LinkedIn">
-                                <i class="fab fa-linkedin" aria-hidden="true"></i>
-                                <span>LinkedIn</span>
-                            </a>
-                        </div>
-                    </div>
-                    <div class="hero-photo">
-                        <div class="tech-photo-frame">
-                            <div class="tech-photo-titlebar">
-                                <span class="word-window-controls" aria-hidden="true">
-                                    <span class="word-dot word-dot-close"></span>
-                                    <span class="word-dot word-dot-minimize"></span>
-                                    <span class="word-dot word-dot-zoom"></span>
-                                </span>
-                                <span class="tech-photo-label">profile.jpg</span>
-                            </div>
-                            <div class="tech-photo-body">
-                                <img src="profilepics/profile.jpg" alt="Isaac Lau Tsz Hin">
-                            </div>
-                            <div class="tech-photo-caption">// Make the impossible possible.</div>
-                        </div>
-                    </div>
+<main>
+<section id="home" class="hero">
+    <div class="container hero-layout">
+        <div class="window photo">
+            <div class="titlebar">
+                <span class="lights" aria-hidden="true"><i></i><i></i><i></i></span>
+                <span>profile.jpg</span>
+            </div>
+            <img src="profilepics/profile.jpg" alt="Isaac Lau outdoors at sunset">
+            <p>// Make the impossible possible.</p>
+        </div>
+        <div class="intro">
+            <h1>Hi, I’m Isaac.<span>Nice to meet you!</span></h1>
+            <div class="window terminal">
+                <div class="titlebar">
+                    <span class="lights" aria-hidden="true"><i></i><i></i><i></i></span>
+                    <span>isaac@hkust (zsh)</span>
                 </div>
+                <pre id="terminal-output">$ whoami
+&gt; computer engineer × business professional × musician
+$ cat focus.txt
+&gt; developing, shipping and composing 24/7</pre>
+            </div>
+            <div class="hero-links">
+                <a class="hero-link" href="mailto:isaac.lautszhin@gmail.com" target="_blank"
+                    aria-label="Email Isaac Lau Tsz Hin">
+                    <i class="fas fa-envelope" aria-hidden="true"></i>
+                    <span>Email</span>
+                </a>
+                <a class="hero-link" href="https://github.com/isaaclau128" target="_blank"
+                    aria-label="Isaac Lau Tsz Hin on GitHub">
+                    <i class="fab fa-github" aria-hidden="true"></i>
+                    <span>GitHub</span>
+                </a>
+                <a class="hero-link" href="https://www.linkedin.com/in/lautszhinisaac"
+                    target="_blank" aria-label="Isaac Lau Tsz Hin on LinkedIn">
+                    <i class="fab fa-linkedin" aria-hidden="true"></i>
+                    <span>LinkedIn</span>
+                </a>
             </div>
         </div>
-    </section>
-
-    <!-- About Section -->
-    <section id="about" class="about">
-        <div class="container">
-            <div class="editor-window md-window">
-                <div class="editor-titlebar">
-                    <span class="word-window-controls" aria-hidden="true">
-                        <span class="word-dot word-dot-close"></span>
-                        <span class="word-dot word-dot-minimize"></span>
-                        <span class="word-dot word-dot-zoom"></span>
-                    </span>
-                    <span class="editor-tab">AboutMe.md</span>
-                </div>
-                <div class="md-toolbar">
-                    <span class="md-toolbar-btn is-active">Preview</span>
-                    <span class="md-toolbar-btn">Source</span>
-                </div>
-                <div class="editor-body md-body">
-                    <h3 class="md-heading"># About Me</h3>
-                    <p id="about-text">Loading...</p>
-                </div>
+    </div>
+</section>
+<section id="about">
+    <div class="container">
+        <div class="window editor">
+            <div class="titlebar">
+                <span class="lights" aria-hidden="true"><i></i><i></i><i></i></span>
+                <span>AboutMe.md</span>
             </div>
-            <script>
-                fetch('about.txt')
-                    .then(response => response.text())
-                    .then(text => {
-                        document.getElementById('about-text').innerText = text;
-                    })
-                    .catch(() => {
-                        document.getElementById('about-text').innerText = 'Unable to load text.';
-                    });
-            </script>
+            <div class="toolbar" hidden>
+                <button aria-pressed="true" aria-controls="preview">Preview</button>
+                <button aria-pressed="false" aria-controls="source">Source</button>
+            </div>
+            <div id="preview">
+                <h2># About Me</h2>
+                <div id="about-text">Hello! I&#x27;m Isaac, a student at the Hong Kong University of Science and Technology in the Technology and Management - Dual Degree Program. Currently majoring in Computer Engineering with an Extended Major in Digital Media and Creative Arts and Bachelor of Business Administration, I am able to integrate my interdisciplinary studies into problem solving for the modern world. I am exceptionally interested in artificial intelligence, computer vision and multimedia.
+
+In terms of working, I have strong experience in project management, taking leadership in various projects and liaising between teams. Ultimately, I enjoy working in cross-cultural and multigenerational teams, where each and every team member feels valued and comfortable to voice their own opinions.
+
+Outside of academics, I am passionate in music and performing arts. I also love to travel, experience different cultures and ways of living, and interact with people from all four corners of the world.</div>
+            </div>
+            <pre id="source" hidden></pre>
         </div>
-    </section>
-
-    <!-- Education Section -->
-    <section id="education" class="education">
-        <div class="container">
-            <div class="section-heading">
-                <h2>Education</h2>
+    </div>
+</section>
+<section id="education">
+    <div class="container">
+        <h2>Education</h2>
+        <div class="window records">
+            <div class="titlebar">
+                <span class="lights" aria-hidden="true"><i></i><i></i><i></i></span>
+                <span>Education</span>
             </div>
-            <div class="education-items">
-                <div class="education-item education-featured education-horizontal-card">
-                    <div class="education-card-header">
-                        <div>
-                            <p class="education-label">Current Program</p>
-                            <h3>BEng in Computer Engineering with an Extended Major in Digital Media and Creative Arts
-                                and BBA (Undeclared Major)</h3>
-                        </div>
-                    </div>
-                    <div class="education-meta">
-                        <p class="graduation education-badge">Expected Graduation: 2029</p>
-                        <p class="institution">The Hong Kong University of Science and Technology</p>
-                    </div>
-                    <div class="education-activities">
-                        <h4>Activities</h4>
-                        <ul class="activities-list">
+            <article>
+                <div class="row"><h3>The Hong Kong University of Science and Technology</h3><span>Expected Graduation: 2029</span></div>
+                <p>BEng in Computer Engineering with an Extended Major in Digital Media and Creative Arts and BBA (Undeclared Major)</p>
+                <h4>Activities</h4>
+                <ul class="activities-list">
                             <li>2026 International Business Plan Competition (Hong Kong, Saudi Arabia and Germany) - 1st
                                 Runner Up</li>
                             <li>Participated in Google Developer Group's Agentic AI Hackathon</li>
                             <li>Foundations of User Experience Design - Certified by Google</li>
                             <li>Deputy Head Student Ambassador</li>
                         </ul>
-                    </div>
-                    <div class="course-history-link">
-                        <a href="course-history.html" class="btn-secondary">View Full Course History</a>
-                    </div>
-                </div>
-
-                <div class="education-item education-horizontal-card">
-                    <div class="education-card-header">
-                        <div>
-                            <p class="education-label">Summer Programme</p>
-                            <h3>Artificial Intelligence and Machine Learning - Theory and Practice | Computational
-                                Psychology</h3>
-                        </div>
-                    </div>
-                    <div class="education-meta">
-                        <p class="graduation education-badge">Completed in 2025</p>
-                        <p class="institution">University of Oxford - Lady Margaret Hall Summer Programmes</p>
-                    </div>
-                    
-                </div>
-                <div class="education-item education-horizontal-card">
-                    <div class="education-card-header">
-                        <div>
-                            <p class="education-label">School</p>
-                            <h3>IBDP | IGCSE | Primary & Secondary School</h3>
-                        </div>
-                    </div>
-                    <div class="education-meta">
-                        <p class="graduation education-badge">2012-2024</p>
-                        <p class="institution">Po Leung Kuk Choi Kai Yau School</p>
-                    </div>
-                    <div class="education-activities">
-                        <h4>Activities</h4>
-                        <ul class="activities-list">
+                <a class="action" href="course-history.html">View course history</a>
+            </article>
+            <article>
+                <div class="row"><h3>University of Oxford - Lady Margaret Hall Summer Programmes</h3><span>Completed in 2025</span></div>
+                <p>Artificial Intelligence and Machine Learning - Theory and Practice | Computational Psychology</p>
+            </article>
+            <article>
+                <div class="row"><h3>Po Leung Kuk Choi Kai Yau School</h3><span>2012-2024</span></div>
+                <p>IBDP | IGCSE | Primary & Secondary School</p>
+                <h4>Activities</h4>
+                <ul class="activities-list">
                             <li>Deputy House Captain - Mozart</li>
                             <li>Secondary Choir - Pianist</li>
                             <li>Boy Scouts Patrol Leader</li>
                             <li>Captain of the Robotics Team</li>
                         </ul>
-                    </div>
-                </div>
-            </div>
+            </article>
         </div>
-    </section>
-
-    <!-- Experience Section -->
-    <section id="experience" class="experience">
-        <div class="container">
-            <h2>Experience</h2>
-            <div class="timeline">
-                <!--
-                <div class="timeline-item">
-                    <div class="timeline-date">Present</div>
-                    <h3>Student at the Hong Kong University of Science and Technology</h3>
-                    <p class="company">BEng in Computer Engineering with an Extended Major in Digital Media and Creative
-                        Arts and BBA in Business Administration (Undeclared Major)</p>
-                    <ul class="achievements">
-                        <li>2026 International Business Plan Competition (Hong Kong, Saudi Arabia and Germany) - 1st
-                            Runner Up</li>
-                        <li>Participated in Google Developer Group's Agentic AI Hackathon</li>
-                        <li>Foundations of User Experience Design - Certified by Google</li>
-                        <li>Deputy Head Student Ambassador</li>
-
-                    </ul>
-                </div>
-                -->
-
-                <div class="timeline-item">
-                    <div class="timeline-date">July 2023</div>
-                    <h3>Summer Intern</h3>
-                    <p class="company">ANIWARE Co. Ltd.</p>
-                    <ul class="achievements">
-                        <li>Analysed, designed and tested 3 pet biosensors; drew electronic schematics and determined
-                            the effectiveness and efficiency of different circuit designs in a team of 5</li>
-                        <li>Summarised findings to coordinators and participated in project evaluation for future
-                            biosensor development</li>
-                    </ul>
-                </div>
-
-                <div class="timeline-item">
-                    <div class="timeline-date">Feb 2025 – Jan 2026</div>
-                    <h3>Part-Time Pianist</h3>
-                    <p class="company">Kowloon Methodist Church</p>
-                    <ul class="achievements">
-                        <li> Was the piano accompanist for a childrens choir for over 30 students</li>
-                        <li> Arranged piano accompaniment scores for various children's songs during performnaces</li>
-                        <li> Also contributed in accompaniment in violin and church masses during performances</li>
-                    </ul>
-                </div>
-
-                <div class="timeline-item">
-                    <div class="timeline-date">July 2024 – Oct 2024</div>
-                    <h3>Part-Time Tutor</h3>
-                    <p class="company">ECA Education</p>
-                    <ul class="achievements">
-                        <li>Tutored 6- to 17-year-old students using mind maps and guiding questions to encourage
-                            critical thinking</li>
-                        <li>Catered teaching styles to curricula such as HKDSE, IBDP, A-Levels, and IGCSE in Physics,
-                            Mathematics and English</li>
-                    </ul>
-                </div>
-
-                <div class="timeline-item">
-                    <div class="timeline-date">June - Aug 2026</div>
-                    <h3>Summer Intern - Information Technology Department</h3>
-                    <p class="company">Urban Renewal Authority</p>
+    </div>
+</section>
+<section id="experience">
+    <div class="container">
+        <h2>Experience</h2>
+        <div class="timeline">
+            <article>
+                <div class="row"><h3>Urban Renewal Authority</h3><span>Jun 2026 to Aug 2026</span></div>
+                <details>
+                    <summary>Summer Intern - Information Technology Department</summary>
                     <ul class="achievements">
                         <li>Participate in AI and data analytics projects, including the development and maintenance of
                             AI agents to automate workflows using provided tools and programming techniques</li>
@@ -316,290 +161,144 @@
                             for productivity analysis</li>
                         <li>Engage in brainstorming and exploration of emerging technologies within the IT team</li>
                     </ul>
-                </div>
-
-            </div>
+                </details>
+            </article>
+            <article>
+                <div class="row"><h3>Kowloon Methodist Church</h3><span>Feb 2025 to Jan 2026</span></div>
+                <details>
+                    <summary>Part-Time Pianist</summary>
+                    <ul class="achievements">
+                        <li>Accompanied a choir of over 30 children on piano</li>
+                        <li>Arranged piano parts for children’s songs</li>
+                        <li>Played violin and provided accompaniment during church services</li>
+                    </ul>
+                </details>
+            </article>
+            <article>
+                <div class="row"><h3>ECA Education</h3><span>Jul 2024 to Oct 2024</span></div>
+                <details>
+                    <summary>Part-Time Tutor</summary>
+                    <ul class="achievements">
+                        <li>Tutored 6- to 17-year-old students using mind maps and guiding questions to encourage
+                            critical thinking</li>
+                        <li>Catered teaching styles to curricula such as HKDSE, IBDP, A-Levels, and IGCSE in Physics,
+                            Mathematics and English</li>
+                    </ul>
+                </details>
+            </article>
+            <article>
+                <div class="row"><h3>ANIWARE Co. Ltd.</h3><span>Jul 2023</span></div>
+                <details>
+                    <summary>Summer Intern</summary>
+                    <ul class="achievements">
+                        <li>Analysed, designed and tested 3 pet biosensors; drew electronic schematics and determined
+                            the effectiveness and efficiency of different circuit designs in a team of 5</li>
+                        <li>Summarised findings to coordinators and participated in project evaluation for future
+                            biosensor development</li>
+                    </ul>
+                </details>
+            </article>
         </div>
-    </section>
-
-    <!-- Projects Section -->
-    <section id="projects" class="projects">
-        <div class="container">
-            <div class="section-heading">
-                <h2>Featured Projects</h2>
+    </div>
+</section>
+<section id="projects">
+    <div class="container">
+        <h2>Featured projects</h2>
+        <div class="window explorer">
+            <div class="titlebar">
+                <span class="lights" aria-hidden="true"><i></i><i></i><i></i></span>
+                <span>~/Projects</span>
             </div>
-            <div class="projects-controls">
-                <label for="project-filter" class="projects-filter-label">Filter by discipline</label>
-                <select id="project-filter" class="projects-filter">
-                    <option value="all">All Projects</option>
-                    <option value="tech">Technology &amp; AI</option>
-                    <option value="music">Music &amp; Creative Arts</option>
-                    <option value="business">Business</option>
-                </select>
-            </div>
+            <div class="browser">
+                <aside hidden>
+                    <label for="project-filter">Discipline</label>
+                    <select id="project-filter">
+                        <option value="all">All projects</option>
+                        <option value="tech">Technology &amp; AI</option>
+                        <option value="music">Music &amp; creative arts</option>
+                        <option value="business">Business</option>
+                    </select>
+                    <div class="files" aria-label="Project files" role="group"></div>
+                    <label class="mobile-file">Project<select></select></label>
+                </aside>
+                <div class="previews" aria-live="polite">
+                    <article data-category="tech music">
+                        <div class="art" aria-hidden="true">♫</div>
+                        <h3>Nocturne</h3>
+                        <p>This work in progress turns eye movements, hand gestures and mouth movements into music in real time using computer vision.</p>
+                        <a class="action" href="https://github.com/isaaclau128/Nocturne" target="_blank" rel="noopener">View on GitHub</a>
+                    </article>
+                    <article data-category="tech">
+                        <div class="art" aria-hidden="true">[ ? ]</div>
+                        <h3>The Pokédex Project</h3>
+                        <p>Identify Pokémon species with computer vision and machine learning.</p>
+                        <a class="action" href="https://github.com/isaaclau128/The-Pokedex-Project" target="_blank" rel="noopener">View on GitHub</a>
+                    </article>
+                    <article data-category="tech">
+                        <div class="art" aria-hidden="true">waitlist.sh</div>
+                        <h3>HKUST Waitlist Reminder</h3>
+                        <p>Get notified while waiting for a place in an HKUST course.</p>
+                        <a class="action" href="https://github.com/isaaclau128/HKUST-Waitlist-Reminder" target="_blank" rel="noopener">View on GitHub</a>
+                    </article>
+                    <article data-category="tech business">
+                        <div class="art" aria-hidden="true">ImPromptu</div>
+                        <h3>ImPromptu</h3>
+                        <p>Our team of three built this quiz and revision planner in 24 hours for the GDG Agentic AI Hackathon using MongoDB, Firebase and React.</p>
+                        <a class="action" href="https://impromptu-final.vercel.app/" target="_blank" rel="noopener">Open ImPromptu</a>
+                    </article>
+                    <article data-category="tech">
+                        <div class="art" aria-hidden="true">&lt;Isaac /&gt;</div>
+                        <h3>Personal Website</h3>
+                        <p>My personal website for projects and skills.</p>
+                        <a class="action" href="https://isaaclau128.github.io/" target="_blank" rel="noopener">Visit website</a>
+                    </article>
+                    <article data-category="music">
+                        <div class="art" aria-hidden="true">♬</div>
+                        <h3>My Music</h3>
+                        <p>A listening link is not available yet.</p>
 
-            <div class="carousel" id="projects-carousel">
-                <button type="button" class="carousel-arrow carousel-arrow-prev" aria-label="Previous project">&#10094;</button>
-                <div class="carousel-viewport">
-                    <div class="carousel-track">
-                        <article class="project-card" data-category="tech">
-                            <span class="project-tag">Tech</span>
-                            <h3>The Pokédex Project</h3>
-                            <p>Utilizing computer vision and machine learning to identify and classify Pokémon species,
-                                thus recreating the experience of a Pokédex.</p>
-                            <a href="https://github.com/isaaclau128/The-Pokedex-Project" target="_blank"
-                                class="btn btn-secondary">Learn More</a>
-                        </article>
-                        <article class="project-card" data-category="tech">
-                            <span class="project-tag">Tech</span>
-                            <h3>HKUST Waitlist Reminder</h3>
-                            <p>Program that sends notifications to students on the waitlist for courses at HKUST.</p>
-                            <a href="https://github.com/isaaclau128/HKUST-Waitlist-Reminder" target="_blank"
-                                class="btn btn-secondary">Learn More</a>
-                        </article>
-                        <article class="project-card" data-category="tech music">
-                            <span class="project-tag">Tech + Music</span>
-                            <h3>Nocturne - WORK IN PROGRESS</h3>
-                            <p>An application that uses computer vision (eye-tracking, hand gestures and mouth
-                                tracking) to generate musical compositions in real time.</p>
-                            <a href="https://github.com/isaaclau128/Nocturne" target="_blank"
-                                class="btn btn-secondary">Learn More</a>
-                        </article>
-                        <article class="project-card" data-category="tech business">
-                            <span class="project-tag">Tech + Business</span>
-                            <h3>ImPromptu (GDG Hackathon Project on Agentic AI)</h3>
-                            <p>Agentic AI forward study platform to generate practice quizzes and revision schedules
-                                for university students. Uses mongoDB, Firebase, React.js. Done in a team of 3 within
-                                24 hours.</p>
-                            <a href="https://impromptu-final.vercel.app/" target="_blank"
-                                class="btn btn-secondary">Learn More</a>
-                        </article>
-                        <article class="project-card" data-category="tech">
-                            <span class="project-tag">Tech</span>
-                            <h3>Personal Website</h3>
-                            <p>A personal website to showcase my projects and skills.</p>
-                            <a href="https://isaaclau128.github.io/" target="_blank"
-                                class="btn btn-secondary">Learn More</a>
-                        </article>
-                        <article class="project-card" data-category="music">
-                            <span class="project-tag">Music</span>
-                            <h3>My Music</h3>
-                            <p>Click to listen to my music!</p>
-                            <a href="https://isaaclau128.github.io/" target="_blank"
-                                class="btn btn-secondary">Learn More</a>
-                        </article>
-                    </div>
-                </div>
-                <button type="button" class="carousel-arrow carousel-arrow-next" aria-label="Next project">&#10095;</button>
-            </div>
-            <div class="carousel-dots" id="projects-dots"></div>
-            <div class="projects-more">
-                <a href="projects.html" class="btn btn-primary">See all projects</a>
-            </div>
-        </div>
-    </section>
-    <script>
-        (function () {
-            const track = document.querySelector('#projects-carousel .carousel-track');
-            const cards = Array.from(track.children);
-            const prevBtn = document.querySelector('.carousel-arrow-prev');
-            const nextBtn = document.querySelector('.carousel-arrow-next');
-            const dotsWrap = document.getElementById('projects-dots');
-            const filterSelect = document.getElementById('project-filter');
-            let visibleCards = cards;
-            let activeIndex = 0;
-
-            function buildDots() {
-                dotsWrap.innerHTML = '';
-                visibleCards.forEach((_, i) => {
-                    const dot = document.createElement('button');
-                    dot.type = 'button';
-                    dot.className = 'carousel-dot';
-                    dot.setAttribute('aria-label', `Go to project ${i + 1}`);
-                    dot.addEventListener('click', () => goTo(i));
-                    dotsWrap.appendChild(dot);
-                });
-            }
-
-            function update() {
-                cards.forEach(card => {
-                    card.style.display = visibleCards.includes(card) ? '' : 'none';
-                });
-                visibleCards.forEach((card, i) => {
-                    const previousIndex = (activeIndex - 1 + visibleCards.length) % visibleCards.length;
-                    const nextIndex = (activeIndex + 1) % visibleCards.length;
-                    card.classList.toggle('is-active', i === activeIndex);
-                    card.classList.toggle('is-prev', visibleCards.length > 1 && i === previousIndex);
-                    card.classList.toggle('is-next', visibleCards.length > 1 && i === nextIndex);
-                });
-                Array.from(dotsWrap.children).forEach((dot, i) => {
-                    dot.classList.toggle('is-active', i === activeIndex);
-                });
-                const viewport = track.parentElement;
-                if (!visibleCards.length) {
-                    track.style.transform = 'translateX(0)';
-                    return;
-                }
-                if (window.innerWidth <= 768) {
-                    track.style.transform = `translateX(-${activeIndex * 100}%)`;
-                    return;
-                }
-                const activeCard = visibleCards[activeIndex];
-                const targetLeft = activeCard.offsetLeft - (viewport.clientWidth - activeCard.offsetWidth) / 2;
-                track.style.transform = `translateX(-${targetLeft}px)`;
-            }
-
-            function goTo(index) {
-                if (!visibleCards.length) return;
-                activeIndex = (index + visibleCards.length) % visibleCards.length;
-                update();
-            }
-
-            function applyFilter() {
-                const value = filterSelect.value;
-                visibleCards = value === 'all'
-                    ? cards
-                    : cards.filter(card => card.dataset.category.split(' ').includes(value));
-                activeIndex = 0;
-                buildDots();
-                update();
-            }
-
-            prevBtn.addEventListener('click', () => goTo(activeIndex - 1));
-            nextBtn.addEventListener('click', () => goTo(activeIndex + 1));
-            filterSelect.addEventListener('change', applyFilter);
-            window.addEventListener('resize', update);
-
-            applyFilter();
-        })();
-    </script>
-
-    <!-- Skills Section -->
-    <section id="skills" class="skills-section">
-        <div class="container">
-            <h2>Technical Skills</h2>
-            <div class="editor-window">
-                <div class="editor-titlebar">
-                    <span class="word-window-controls" aria-hidden="true">
-                        <span class="word-dot word-dot-close"></span>
-                        <span class="word-dot word-dot-minimize"></span>
-                        <span class="word-dot word-dot-zoom"></span>
-                    </span>
-                    <span class="editor-tab">skills.ts</span>
-                </div>
-                <div class="editor-body">
-                    <div class="skills-grid">
-                        <div class="skill-category">
-                            <h3><span class="code-punct">const</span> programmingTools <span class="code-punct">=</span> [</h3>
-                            <div class="skill-tags">
-                                <span class="tag">Python</span>
-                                <span class="tag">C++</span>
-                                <span class="tag">SQL</span>
-                                <span class="tag">Excel VBA</span>
-                                <span class="tag">react.js</span>
-                                <span class="tag">next.js</span>
-                                <span class="tag">git</span>
-                            </div>
-                            <p class="code-punct code-close">];</p>
-                        </div>
-                        <div class="skill-category">
-                            <h3><span class="code-punct">const</span> aiTools <span class="code-punct">=</span> [</h3>
-                            <div class="skill-tags">
-                                <span class="tag">CNN</span>
-                                <span class="tag">RNN</span>
-                                <span class="tag">NumPy</span>
-                                <span class="tag">Pandas</span>
-                                <span class="tag">MatPlotLib</span>
-                                <span class="tag">Seaborn</span>
-                                <span class="tag">Linear Regression</span>
-                                <span class="tag">Logistic Regression</span>
-                                <span class="tag">Gradient Descent</span>
-                            </div>
-                            <p class="code-punct code-close">];</p>
-                        </div>
-                        <div class="skill-category">
-                            <h3><span class="code-punct">const</span> software <span class="code-punct">=</span> [</h3>
-                            <div class="skill-tags">
-                                <span class="tag">MongoDB</span>
-                                <span class="tag">Firebase Auth</span>
-                                <span class="tag">Tailwind CSS</span>
-                                <span class="tag">Autodesk Fusion 360/AutoCAD</span>
-                                <span class="tag">Google SketchUp</span>
-                                <span class="tag">Figma</span>
-                                <span class="tag">MuseScore 4</span>
-                                <span class="tag">GarageBand/iMovie</span>
-                            </div>
-                            <p class="code-punct code-close">];</p>
-                        </div>
-                    </div>
+                    </article>
                 </div>
             </div>
         </div>
-    </section>
-
-    <!-- Contact Section 
-    <section id="contact" class="contact">
-        <div class="container">
-            <h2>Contact Information</h2>
-            <p>Feel free to reach out to me for any opportunities or enquiries! </p>
-            <div class="contact-links">
-                <a href="mailto:isaactszhinlau@gmail.com" class="btn btn-primary">Email</a>
-                <a href="https://github.com/isaaclau128" target="_blank" class="social-link">GitHub</a>
-                <a href="https://www.linkedin.com/in/lautszhinisaac" target="_blank" class="social-link">LinkedIn</a>
+        <a class="more" href="projects.html">See all projects</a>
+    </div>
+</section>
+<section id="skills">
+    <div class="container">
+        <h2>Technical skills</h2>
+        <div class="window editor">
+            <div class="titlebar">
+                <span class="lights" aria-hidden="true"><i></i><i></i><i></i></span>
+                <span>skills.ts</span>
             </div>
+            <code>
+                <span><b>const</b> <em>programmingTools</em> = [</span>
+                <span class="values"><i>"Python"</i>, <i>"C++"</i>, <i>"SQL"</i>, <i>"Excel VBA"</i>,</span>
+                <span class="values"><i>"react.js"</i>, <i>"next.js"</i>, <i>"git"</i>,</span>
+                <span>];</span>
+                <span><b>const</b> <em>aiTools</em> = [</span>
+                <span class="values"><i>"CNN"</i>, <i>"RNN"</i>, <i>"NumPy"</i>, <i>"Pandas"</i>,</span>
+                <span class="values"><i>"MatPlotLib"</i>, <i>"Seaborn"</i>, <i>"Linear Regression"</i>, <i>"Logistic Regression"</i>,</span>
+                <span class="values"><i>"Gradient Descent"</i>,</span>
+                <span>];</span>
+                <span><b>const</b> <em>software</em> = [</span>
+                <span class="values"><i>"MongoDB"</i>, <i>"Firebase Auth"</i>, <i>"Tailwind CSS"</i>, <i>"Autodesk Fusion 360/AutoCAD"</i>,</span>
+                <span class="values"><i>"Google SketchUp"</i>, <i>"Figma"</i>, <i>"MuseScore 4"</i>, <i>"GarageBand/iMovie"</i>,</span>
+                <span>];</span>
+            </code>
         </div>
-    </section>-->
-
-    <!-- Footer -->
-    <div id="footer-container"></div>
-    <script>
-        // Load footer from separate file
-        fetch('footer.html')
-            .then(response => response.text())
-            .then(html => {
-                document.getElementById('footer-container').innerHTML = html;
-            })
-            .catch(() => console.error('Failed to load footer'));
-    </script>
-    <script>
-        (function () {
-            const toggleBtn = document.getElementById('theme-toggle');
-            const applyTheme = (theme) => {
-                const isLight = theme === 'light';
-                document.body.classList.toggle('theme-light', isLight);
-                localStorage.setItem('theme', theme);
-                toggleBtn.textContent = isLight ? '🌙 Dark' : '☀ Light';
-            };
-
-            const saved = localStorage.getItem('theme');
-            const initial = saved === 'dark' ? 'dark' : 'light';
-            applyTheme(initial);
-
-            toggleBtn.addEventListener('click', () => {
-                const next = document.body.classList.contains('theme-light') ? 'dark' : 'light';
-                applyTheme(next);
-            });
-        })();
-    </script>
-    <script>
-        (function () {
-            const navToggle = document.getElementById('nav-toggle');
-            const navActions = document.getElementById('nav-actions');
-            navToggle.addEventListener('click', () => {
-                const isOpen = navActions.classList.toggle('nav-open');
-                navToggle.classList.toggle('is-active', isOpen);
-                navToggle.setAttribute('aria-expanded', String(isOpen));
-            });
-            navActions.querySelectorAll('.nav-links a').forEach(link => {
-                link.addEventListener('click', () => {
-                    navActions.classList.remove('nav-open');
-                    navToggle.classList.remove('is-active');
-                    navToggle.setAttribute('aria-expanded', 'false');
-                });
-            });
-        })();
-    </script>
-
+    </div>
+</section>
+</main>
+<footer>
+    <div class="container">
+        <span class="prompt" aria-hidden="true">isaac@hkust ~ % _</span>
+        <a href="mailto:isaactszhinlau@gmail.com">Email</a>
+        <a href="https://github.com/isaaclau128">GitHub</a>
+        <a href="https://www.linkedin.com/in/lautszhinisaac">LinkedIn</a>
+        <a href="#top">Back to top</a>
+    </div>
+</footer>
 </body>
-
 </html>

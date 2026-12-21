@@ -7,405 +7,175 @@
     <link rel="stylesheet" href="styles.css">
     <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
     <link href="https://fonts.googleapis.com/css2?family=Space+Grotesk:wght@500;700&family=Inter:wght@400;500;600;700&family=JetBrains+Mono:wght@400;600&display=swap" rel="stylesheet">
+    <script src="portfolio.js" defer></script>
+    <script src="course-history.js" defer></script>
 </head>
-<body>
+<body id="top" data-theme="light">
     <script>
-        (() => {
-            const saved = localStorage.getItem('theme');
-            const isLight = saved !== 'dark';
-            document.body.classList.toggle('theme-light', isLight);
-        })();
+        try {
+            if (localStorage.getItem('theme') === 'dark') document.body.dataset.theme = 'dark';
+        } catch {}
     </script>
-    <!-- Navigation -->
     <nav class="navbar">
         <div class="container">
             <a class="logo" href="index.html#home"><span class="logo-bracket">&lt;</span>Isaac Lau Tsz Hin<span class="logo-bracket">/&gt;</span><span class="logo-cursor">_</span></a>
-            <button id="nav-toggle" class="nav-toggle" aria-label="Toggle navigation menu" aria-expanded="false">
+            <button id="nav-toggle" class="nav-toggle" aria-label="Toggle navigation menu" aria-expanded="false" aria-controls="nav-actions" hidden>
                 <span></span><span></span><span></span>
             </button>
             <div class="nav-actions" id="nav-actions">
                 <ul class="nav-links">
                     <li><a href="index.html#home">Profile</a></li>
-                    <li><a href="index.html#experience">Experience</a></li>
+                    <li><a href="index.html#about">About</a></li>
                     <li><a href="index.html#education">Education</a></li>
-                    <li><a href="index.html#skills">Skills</a></li>
+                    <li><a href="index.html#experience">Experience</a></li>
                     <li><a href="index.html#projects">Projects</a></li>
+                    <li><a href="index.html#skills">Skills</a></li>
                 </ul>
-                <button id="theme-toggle" class="theme-toggle" aria-label="Toggle color theme">🌙 Dark</button>
+                <button hidden id="theme-toggle" class="theme-toggle" aria-label="Toggle color theme"><svg viewBox="0 0 24 24" width="20" height="20" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true">
+                    <path class="moon" d="M21 13A9 9 0 0 1 11 3a9 9 0 1 0 10 10Z"/>
+                    <g class="sun"><circle cx="12" cy="12" r="4"/><path d="M12 1v3m0 16v3M1 12h3m16 0h3M4 4l2 2m12 12 2 2M4 20l2-2M18 6l2-2"/></g>
+                </svg></button>
             </div>
         </div>
     </nav>
-
-
-    <!-- Hero Section 
-    <section class="hero" id="courses-hero">
-        <div class="container">
-            <div class="hero-content">
-                <h1>Course History</h1>
-                <p class="subtitle">Academic journey at HKUST and beyond</p>
-                <p class="description">A semester-by-semester record of coursework, transferred credits, and current studies.</p>
-                <div class="contact-info">
-                    <p>isaactszhinlau@gmail.com | <a href="https://github.com/isaaclau128" target="_blank">https://github.com/isaaclau128</a></p>
-                </div>
-            </div>
-        </div>
-    </section>
-    -->
-
+<main>
     <section id="courses" class="course-history">
         <div class="container">
-            <!--<h2>Course History</h2>-->
-            <p class="description">Number of credits for each course is indicated in parenthesis. Scroll on the bottom of the window to view all semesters!</p>
-
-            <div class="excel-window">
-                <div class="excel-titlebar">
-                    <span class="excel-dot excel-dot-close" aria-hidden="true"></span>
-                    <span class="excel-dot excel-dot-minimize" aria-hidden="true"></span>
-                    <span class="excel-dot excel-dot-zoom" aria-hidden="true"></span>
-                    <span class="excel-file">CourseHistory.xlsx</span>
+            <h1>Course history</h1>
+            <p class="description">Technology and Management at HKUST</p>
+            <div class="window workbook">
+                <div class="titlebar">
+                    <span class="lights" aria-hidden="true"><i></i><i></i><i></i></span>
+                    <span>CourseHistory.xlsx</span>
                 </div>
-                <div class="excel-ribbon">
-                    <span>File</span>
-                    <span>Home</span>
-                    <span>Insert</span>
-                    <span>Page Layout</span>
-                    <span>Formulas</span>
-                    <span>Data</span>
-                    <span>Review</span>
-                    <span>View</span>
+                <div class="tools" hidden>
+                    <label>Semester<select id="term"></select></label>
+                    <label>Search courses<input id="query" type="search" placeholder="Code or course name"></label>
+                    <label>Department<select id="department"><option value="">All departments</option></select></label>
+                    <label>Sort by<select id="order">
+                        <option value="original">Original order</option>
+                        <option value="code">Course code</option>
+                        <option value="title">Course name</option>
+                        <option value="credits">Most credits</option>
+                    </select></label>
                 </div>
-                <div class="excel-grid-header" aria-hidden="true">
-                    <div class="excel-corner"></div>
-                    <div class="excel-columns">
-                        <span>A</span><span>B</span><span>C</span><span>D</span><span>E</span><span>F</span><span>G</span><span>H</span>
-                    </div>
+                <h2 id="sheet-name" hidden></h2>
+                <table aria-label="HKUST course history">
+                    <colgroup><col class="number"><col class="code"><col><col class="credits"></colgroup>
+                    <thead>
+                        <tr aria-hidden="true"><td></td><td>A</td><td>B</td><td>C</td></tr>
+                        <tr><th scope="col">#</th><th scope="col">Code</th><th scope="col">Course name</th><th scope="col">Credits</th></tr>
+                    </thead>
+                    <tbody>
+                        <tr><th scope="rowgroup" colspan="4">Winter 2026-2027 (Current semester)</th></tr>
+                        <tr><td>1</td><th scope="row">ISOM2400</th><td>Global Information Infrastructure and Policy</td><td>3</td></tr>
+                        <tr><td>2</td><th scope="row">ISOM4010</th><td>Digital Business Strategy: Harnessing Platform, Crowd, and Machine</td><td>3</td></tr>
+                    </tbody>
+                    <tbody>
+                        <tr><th scope="rowgroup" colspan="4">Fall 2026-2027</th></tr>
+                        <tr><td>1</td><th scope="row">ECON2123</th><td>Macroeconomics</td><td>3</td></tr>
+                        <tr><td>2</td><th scope="row">ELEC2350</th><td>Introduction to Computer Organization and Design</td><td>4</td></tr>
+                        <tr><td>3</td><th scope="row">HUMA2000G</th><td>Find Your Voice: From Classical to Broadway</td><td>3</td></tr>
+                        <tr><td>4</td><th scope="row">HUMA3104</th><td>Music Theory IIA- Fundamentals of Harmony and Counterpoint</td><td>3</td></tr>
+                        <tr><td>5</td><th scope="row">TEMG4950R</th><td>T&amp;M Corporate Consulting Project: ESF EdTech Venture Transforming AI, IB Pedagogy &amp; Smart Learning</td><td>4</td></tr>
+                        <tr><td>6</td><th scope="row">MATH2011</th><td>Introduction to Multivariable Calculus</td><td>3</td></tr>
+                        <tr><td>7</td><th scope="row">MGMT2010</th><td>Business Ethics and the Individual</td><td>2</td></tr>
+                        <tr><td>8</td><th scope="row">CPEG1971</th><td>Industrial Training</td><td>0</td></tr>
+                        <tr><td>9</td><th scope="row">CPEG2930</th><td>Academic and Professional Development II</td><td>0</td></tr>
+                        <tr><td>10</td><th scope="row">ENGG2010</th><td>Engineering Seminar Series</td><td>0</td></tr>
+                        <tr><td>11</td><th scope="row">TEMG1010</th><td>T&amp;M Professional Activities</td><td>0</td></tr>
+                    </tbody>
+                    <tbody>
+                        <tr><th scope="rowgroup" colspan="4">Spring 2025-2026</th></tr>
+                        <tr><td>1</td><th scope="row">COMP2012</th><td>Object Oriented Programming</td><td>4</td></tr>
+                        <tr><td>2</td><th scope="row">ELEC2400</th><td>Electronic Circuits</td><td>4</td></tr>
+                        <tr><td>3</td><th scope="row">FINA2303</th><td>Financial Management</td><td>3</td></tr>
+                        <tr><td>4</td><th scope="row">HUMA1102</th><td>Introduction to Classical Music</td><td>3</td></tr>
+                        <tr><td>5</td><th scope="row">ISOM2600</th><td>Introduction to Business Analytics</td><td>1</td></tr>
+                        <tr><td>6</td><th scope="row">LANG2064</th><td>Speaking for Workplace Success</td><td>3</td></tr>
+                        <tr><td>7</td><th scope="row">MGMT2110</th><td>Organizational Behavior</td><td>3</td></tr>
+                        <tr><td>8</td><th scope="row">CPEG2930</th><td>Academic and Professional Development II</td><td>0</td></tr>
+                        <tr><td>9</td><th scope="row">ENGG2010</th><td>Engineering Seminar Series</td><td>0</td></tr>
+                        <tr><td>10</td><th scope="row">TEMG1010</th><td>T&amp;M Professional Activities</td><td>0</td></tr>
+                    </tbody>
+                    <tbody>
+                        <tr><th scope="rowgroup" colspan="4">Winter 2025-2026</th></tr>
+                        <tr><td>1</td><th scope="row">TEMG4970F</th><td>T&amp;M IBPC in Saudi Arabia</td><td>3</td></tr>
+                    </tbody>
+                    <tbody>
+                        <tr><th scope="rowgroup" colspan="4">Fall 2025-2026</th></tr>
+                        <tr><td>1</td><th scope="row">COMP2011</th><td>Programming with C++</td><td>4</td></tr>
+                        <tr><td>2</td><th scope="row">ECON2103</th><td>Principles of Microeconomics</td><td>3</td></tr>
+                        <tr><td>3</td><th scope="row">ISOM2500</th><td>Business Statistics</td><td>3</td></tr>
+                        <tr><td>4</td><th scope="row">ISOM2700</th><td>Operations Management</td><td>3</td></tr>
+                        <tr><td>5</td><th scope="row">MARK2120</th><td>Marketing Management</td><td>3</td></tr>
+                        <tr><td>6</td><th scope="row">MATH2111</th><td>Matrix Algebra and Applications</td><td>3</td></tr>
+                        <tr><td>7</td><th scope="row">PHYS1114</th><td>General Physics II</td><td>3</td></tr>
+                        <tr><td>8</td><th scope="row">CPEG2930</th><td>Academic and Professional Development II</td><td>0</td></tr>
+                        <tr><td>9</td><th scope="row">EMIA2010B</th><td>Corss-disciplinary Seminar: Digital Media and Creative Arts</td><td>0</td></tr>
+                        <tr><td>10</td><th scope="row">ENGG2010</th><td>Engineering Seminar Series</td><td>0</td></tr>
+                        <tr><td>11</td><th scope="row">TEMG1010</th><td>T&amp;M Professional Activities</td><td>0</td></tr>
+                    </tbody>
+                    <tbody>
+                        <tr><th scope="rowgroup" colspan="4">Summer 2024-2025</th></tr>
+                        <tr><td>1</td><th scope="row">ACCT2010</th><td>Principles of Accounting I</td><td>3</td></tr>
+                        <tr><td>2</td><th scope="row">COMPA&amp;T</th><td>Computer Science Track Course<small>Transferred Credits from University of Oxford - Lady Margaret Hall Summer Programmes</small></td><td>3</td></tr>
+                        <tr><td>3</td><th scope="row">ELEC3810</th><td>Data Science for Neural Engineering<small>Transferred Credits from University of Oxford - Lady Margaret Hall Summer Programmes</small></td><td>3</td></tr>
+                    </tbody>
+                    <tbody>
+                        <tr><th scope="rowgroup" colspan="4">Spring 2024-2025</th></tr>
+                        <tr><td>1</td><th scope="row">CIVL1100</th><td>Discovering Civil and Environmental Engineering</td><td>3</td></tr>
+                        <tr><td>2</td><th scope="row">ELEC1100</th><td>Introduction to Electro-Robot Design</td><td>4</td></tr>
+                        <tr><td>3</td><th scope="row">HUMA2104</th><td>Music Theory I: Introduction to Tonal Music</td><td>3</td></tr>
+                        <tr><td>4</td><th scope="row">MATH1014</th><td>Calculus II</td><td>3</td></tr>
+                        <tr><td>5</td><th scope="row">TEMG3950</th><td>T&amp;M Case Analysis and Product Innovation</td><td>3</td></tr>
+                        <tr><td>6</td><th scope="row">HMAW1905B</th><td>Behavioral Foundations of University Education: Habts, Mindsets, and Wellness</td><td>2</td></tr>
+                    </tbody>
+                    <tbody>
+                        <tr><th scope="rowgroup" colspan="4">Winter 2024-2025</th></tr>
+                        <tr><td>1</td><th scope="row">ISOM1090</th><td>Social Media: Collective Intelligence &amp; Creativity</td><td>3</td></tr>
+                    </tbody>
+                    <tbody>
+                        <tr><th scope="rowgroup" colspan="4">Fall 2024-2025</th></tr>
+                        <tr><td>1</td><th scope="row">COMP1021</th><td>Introduction to Computer Science</td><td>3</td></tr>
+                        <tr><td>2</td><th scope="row">ENGG1400</th><td>Designing Your Life for Engineering Students</td><td>1</td></tr>
+                        <tr><td>3</td><th scope="row">HUMA2101</th><td>Enjoyment of Western Opera</td><td>3</td></tr>
+                        <tr><td>4</td><th scope="row">LANG1407</th><td>Academic English for Engineering Studies</td><td>3</td></tr>
+                        <tr><td>5</td><th scope="row">PHYS1112</th><td>General Physics I with Calculus</td><td>3</td></tr>
+                        <tr><td>6</td><th scope="row">HMAW1905B</th><td>Behavioral Foundations of University Education: Habts, Mindsets, and Wellness</td><td>1</td></tr>
+                        <tr><td>7</td><th scope="row">LEGL1100</th><td>Legal Education (Basic Law, National Security Law and Safeguarding National Security Ordinance)</td><td>0</td></tr>
+                        <tr><td>8</td><th scope="row">CHEM1101</th><td>General Chemistry A: Reactions, Thermodynamics, and Reaction Kinetics<small>Transferred Credits from IBDP results</small></td><td>3</td></tr>
+                        <tr><td>9</td><th scope="row">CHEM1051</th><td>Laboratory for General Chemistry A<small>Transferred Credits from IBDP results</small></td><td>1</td></tr>
+                        <tr><td>10</td><th scope="row">COREBROAD</th><td>Common Core Course in Broadening Group<small>Transferred Credits from IBDP results</small></td><td>6</td></tr>
+                        <tr><td>11</td><th scope="row">MATH1013</th><td>Calculus IB<small>Transferred Credits from IBDP results</small></td><td>3</td></tr>
+                        <tr><td>12</td><th scope="row">OTHRFREE</th><td>Free Credits<small>Transferred Credits from IBDP results</small></td><td>9</td></tr>
+                    </tbody>
+                    <tfoot hidden>
+                        <tr><th colspan="3" scope="row">Total listed credits</th><td></td></tr>
+                    </tfoot>
+                </table>
+                <p class="empty" hidden>No matching courses. Try another semester or clear the filters.</p>
+                <div class="sheet-nav" hidden>
+                    <button type="button" aria-label="Previous sheet"><svg aria-hidden="true" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M15 6l-6 6 6 6"/></svg></button>
+                    <div class="sheets" role="group" aria-label="Semester sheets"></div>
+                    <button type="button" aria-label="Next sheet"><svg aria-hidden="true" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M9 6l6 6-6 6"/></svg></button>
                 </div>
-                <div class="excel-sheet">
-                    <input type="radio" name="semester-tab" id="semester-winter-2026" checked>
-                    <input type="radio" name="semester-tab" id="semester-fall-2026">
-                    <input type="radio" name="semester-tab" id="semester-spring-2025">
-                    <input type="radio" name="semester-tab" id="semester-winter-2025">
-                    <input type="radio" name="semester-tab" id="semester-fall-2025">
-                    <input type="radio" name="semester-tab" id="semester-summer-2024">
-                    <input type="radio" name="semester-tab" id="semester-spring-2024">
-                    <input type="radio" name="semester-tab" id="semester-winter-2024">
-                    <input type="radio" name="semester-tab" id="semester-fall-2024">
-
-                    <div class="excel-grid-area">
-                        <div class="excel-row-headers" aria-hidden="true"></div>
-
-                        <div class="semester-panels">
-                        <section class="semester-panel panel-winter-2026">
-                            <h3>Winter 2026-2027 <span class="current-semester-tag">Current Semester</span></h3>
-                            <div class="semester">
-                                <div class="course"><span class="course-name">ISOM2400 - Global Information Infrastructure and Policy (3)</span></div>
-                                <div class="course"><span class="course-name">ISOM4010 - Digital Business Strategy: Harnessing Platform, Crowd, and Machine (3)</span></div>
-                            </div>
-                        </section>
-
-                        <!--
-                        <section class="semester-panel panel-spring-2026">
-                            <h3>Spring 2026-2027</h3>
-                            <div class="semester">
-                                <div class="course"><span class="course-name">DUMMY1001 - Dummy Course 1 (3)</span></div>
-                                <div class="course"><span class="course-name">DUMMY1002 - Dummy Course 2 (3)</span></div>
-                            </div>
-                        </section>
-                        -->
-
-                        <section class="semester-panel panel-fall-2026">
-                            <h3>Fall 2026-2027 (Provisional)</h3>
-                            <div class="semester">
-                                <div class="course"><span class="course-name">ECON2123 - Macroeconomics (3)</span></div>
-                                <div class="course"><span class="course-name">ELEC2350 - Introduction to Computer Organization and Design (4)</span></div>
-                                <div class="course"><span class="course-name">HUMA2000G - Find Your Voice: From Classical to Broadway (3)</span></div>
-                                <div class="course"><span class="course-name">HUMA3104 - Music Theory IIA- Fundamentals of Harmony and Counterpoint (3)</span></div>
-                                <div class="course"><span class="course-name">TEMG4950R - T&M Corporate Consulting Project: ESF EdTech Venture Transforming AI, IB Pedagogy & Smart Learning (4)</span></div>
-                                <div class="course"><span class="course-name">MATH2011 - Introduction to Multivariable Calculus (3)</span></div>
-                                <div class="course"><span class="course-name">MGMT2010 - Business Ethics and the Individual (2)</span></div>
-                                <div class="course"><span class="course-name">CPEG1971 - Industrial Training (0)</span></div>
-                                <div class="course"><span class="course-name">CPEG2930 - Academic and Professional Development II (0)</span></div>
-                                <div class="course"><span class="course-name">ENGG2010 - Engineering Seminar Series (0)</span></div>
-                                <div class="course"><span class="course-name">TEMG1010 - T&M Professional Activities (0)</span></div>
-                            </div>
-                        </section>
-
-                        <section class="semester-panel panel-spring-2025">
-                            <h3>Spring 2025-2026</h3>
-                            <div class="semester">
-                                <div class="course"><span class="course-name">COMP2012 - Object Oriented Programming (4)</span></div>
-                                <div class="course"><span class="course-name">ELEC2400 - Electronic Circuits (4)</span></div>
-                                <div class="course"><span class="course-name">FINA2303 - Financial Management (3)</span></div>
-                                <div class="course"><span class="course-name">HUMA1102 - Introduction to Classical Music (3)</span></div>
-                                <div class="course"><span class="course-name">ISOM2600 - Introduction to Business Analytics (1)</span></div>
-                                <div class="course"><span class="course-name">LANG2064 - Speaking for Workplace Success (3)</span></div>
-                                <div class="course"><span class="course-name">MGMT2110 - Organizational Behavior (3)</span></div>
-                                <!---
-                                <div class="course"><span class="course-name">CPEG1971 - Industrial Training (0)</span></div>
-                                -->
-                                <div class="course"><span class="course-name">CPEG2930 - Academic and Professional Development II (0)</span></div>
-                                <div class="course"><span class="course-name">ENGG2010 - Engineering Seminar Series (0)</span></div>
-                                <div class="course"><span class="course-name">TEMG1010 - T&M Professional Activities (0)</span></div>
-                            </div>
-                        </section>
-
-                        <section class="semester-panel panel-winter-2025">
-                            <h3>Winter 2025-2026</h3>
-                            <div class="semester">
-                                <div class="course"><span class="course-name">TEMG4970F - T&M IBPC in Saudi Arabia (3)</span></div>
-                            </div>
-                        </section>
-
-                        <section class="semester-panel panel-fall-2025">
-                            <h3>Fall 2025-2026</h3>
-                            <div class="semester">
-                                <div class="course"><span class="course-name">COMP2011 - Programming with C++ (4)</span></div>
-                                <div class="course"><span class="course-name">ECON2103 - Principles of Microeconomics (3)</span></div>
-                                <div class="course"><span class="course-name">ISOM2500 - Business Statistics (3)</span></div>
-                                <div class="course"><span class="course-name">ISOM2700 - Operations Management (3)</span></div>
-                                <div class="course"><span class="course-name">MARK2120 - Marketing Management (3)</span></div>
-                                <div class="course"><span class="course-name">MATH2111 - Matrix Algebra and Applications (3)</span></div>
-                                <div class="course"><span class="course-name">PHYS1114 - General Physics II (3)</span></div>
-                                <div class="course"><span class="course-name">CPEG2930 - Academic and Professional Development II (0)</span></div>
-                                <div class="course"><span class="course-name">EMIA2010B - Corss-disciplinary Seminar: Digital Media and Creative Arts (0)</span></div>
-                                <div class="course"><span class="course-name">ENGG2010 - Engineering Seminar Series (0)</span></div>
-                                <div class="course"><span class="course-name">TEMG1010 - T&M Professional Activities (0)</span></div>
-                            </div>
-                        </section>
-
-                        <section class="semester-panel panel-summer-2024">
-                            <h3>Summer 2024-2025</h3>
-                            <div class="semester">
-                                <div class="course"><span class="course-name">ACCT2010 - Principles of Accounting I (3)</span></div>
-                                <h4 class="transfer-heading">Transferred Credits from University of Oxford - Lady Margaret Hall Summer Programmes</h4>
-                                <div class="course"><span class="course-name">COMPA&T - Computer Science Track Course (3)</span></div>
-                                <div class="course"><span class="course-name">ELEC3810 - Data Science for Neural Engineering (3)</span></div>
-                            </div>
-                        </section>
-
-                        <section class="semester-panel panel-spring-2024">
-                            <h3>Spring 2024-2025</h3>
-                            <div class="semester">
-                                <div class="course"><span class="course-name">CIVL1100 - Discovering Civil and Environmental Engineering (3)</span></div>
-                                <div class="course"><span class="course-name">ELEC1100 - Introduction to Electro-Robot Design (4)</span></div>
-                                <div class="course"><span class="course-name">HUMA2104 - Music Theory I: Introduction to Tonal Music (3)</span></div>
-                                <div class="course"><span class="course-name">MATH1014 - Calculus II (3)</span></div>
-                                <div class="course"><span class="course-name">TEMG3950 - T&M Case Analysis and Product Innovation (3)</span></div>
-                                <div class="course"><span class="course-name">HMAW1905B - Behavioral Foundations of University Education: Habts, Mindsets, and Wellness (2)</span></div>
-                            </div>
-                        </section>
-
-                        <section class="semester-panel panel-winter-2024">
-                            <h3>Winter 2024-2025</h3>
-                            <div class="semester">
-                                <div class="course"><span class="course-name">ISOM1090 - Social Media: Collective Intelligence & Creativity (3)</span></div>
-                            </div>
-                        </section>
-
-                        <section class="semester-panel panel-fall-2024">
-                            <h3>Fall 2024-2025</h3>
-                            <div class="semester">
-                                <div class="course"><span class="course-name">COMP1021 - Introduction to Computer Science (3)</span></div>
-                                <div class="course"><span class="course-name">ENGG1400 - Designing Your Life for Engineering Students (1)</span></div>
-                                <div class="course"><span class="course-name">HUMA2101 - Enjoyment of Western Opera (3)</span></div>
-                                <div class="course"><span class="course-name">LANG1407 - Academic English for Engineering Studies (3)</span></div>
-                                <div class="course"><span class="course-name">PHYS1112 - General Physics I with Calculus (3)</span></div>
-                                <div class="course"><span class="course-name">HMAW1905B - Behavioral Foundations of University Education: Habts, Mindsets, and Wellness (1)</span></div>
-                                <div class="course"><span class="course-name">LEGL1100 - Legal Education (Basic Law, National Security Law and Safeguarding National Security Ordinance) (0)</span></div>
-
-                                <h4 class="transfer-heading">Transferred Credits from IBDP results</h4>
-
-                                <div class="course"><span class="course-name">CHEM1101 - General Chemistry A: Reactions, Thermodynamics, and Reaction Kinetics (3)</span></div>
-                                <div class="course"><span class="course-name">CHEM1051 - Laboratory for General Chemistry A (1)</span></div>
-                                <div class="course"><span class="course-name">COREBROAD - Common Core Course in Broadening Group (6)</span></div>
-                                <div class="course"><span class="course-name">MATH1013 - Calculus IB (3)</span></div>
-                                <div class="course"><span class="course-name">OTHRFREE - Free Credits (9)</span></div>
-                            </div>
-                        </section>
-                        </div>
-                    </div>
-
-                    <div class="excel-tabs" role="tablist" aria-label="Semester tabs">
-                        <label class="excel-tab" for="semester-winter-2026">Winter 2026-2027</label>
-                        <label class="excel-tab" for="semester-fall-2026">Fall 2026-2027</label>
-                        <label class="excel-tab" for="semester-spring-2025">Spring 2025-2026</label>
-                        <label class="excel-tab" for="semester-winter-2025">Winter 2025-2026</label>
-                        <label class="excel-tab" for="semester-fall-2025">Fall 2025-2026</label>
-                        <label class="excel-tab" for="semester-summer-2024">Summer 2024-2025</label>
-                        <label class="excel-tab" for="semester-spring-2024">Spring 2024-2025</label>
-                        <label class="excel-tab" for="semester-winter-2024">Winter 2024-2025</label>
-                        <label class="excel-tab" for="semester-fall-2024">Fall 2024-2025</label>
-                    </div>
-                    <div class="excel-tab-scrollbar" aria-hidden="true">
-                        <div class="excel-tab-scrollbar-track">
-                            <div class="excel-tab-scrollbar-thumb"></div>
-                        </div>
-                    </div>
+                <div class="sheet-status" hidden>
+                    <button type="button">Clear filters</button>
+                    <output aria-live="polite"></output>
                 </div>
             </div>
         </div>
     </section>
-
-    <!-- Footer -->
-    <footer>
-        <div class="container">
-            <p>
-                <a href="mailto:isaactszhinlau@gmail.com" target="_blank"><i class="fas fa-envelope"></i> isaactszhinlau@gmail.com</a> | 
-                <a href="https://github.com/isaaclau128" target="_blank"><i class="fab fa-github"></i> https://github.com/isaaclau128</a> | 
-                <a href="https://www.linkedin.com/in/lautszhinisaac" target="_blank"><i class="fab fa-linkedin"></i> https://www.linkedin.com/in/lautszhinisaac</a>
-            </p>
-        </div>
-    </footer>
-    <script>
-        (function() {
-            const toggleBtn = document.getElementById('theme-toggle');
-            const applyTheme = (theme) => {
-                const isLight = theme === 'light';
-                document.body.classList.toggle('theme-light', isLight);
-                localStorage.setItem('theme', theme);
-                toggleBtn.textContent = isLight ? '🌙 Dark' : '☀ Light';
-            };
-
-            const saved = localStorage.getItem('theme');
-            const initial = saved === 'dark' ? 'dark' : 'light';
-            applyTheme(initial);
-
-            toggleBtn.addEventListener('click', () => {
-                const next = document.body.classList.contains('theme-light') ? 'dark' : 'light';
-                applyTheme(next);
-            });
-        })();
-    </script>
-    <script>
-        (() => {
-            const excelSheet = document.querySelector('.excel-sheet');
-            const rowHeaders = document.querySelector('.excel-row-headers');
-            const tabs = Array.from(document.querySelectorAll('.excel-tab'));
-            const tabsStrip = document.querySelector('.excel-tabs');
-            const scrollbarTrack = document.querySelector('.excel-tab-scrollbar-track');
-            const scrollbarThumb = document.querySelector('.excel-tab-scrollbar-thumb');
-            const semesterInputs = Array.from(document.querySelectorAll('.excel-sheet > input[name="semester-tab"]'));
-            const panels = Array.from(document.querySelectorAll('.semester-panel'));
-
-            const rowCount = 14;
-
-            const clamp = (value, min, max) => Math.min(Math.max(value, min), max);
-
-            const updateTabScrollbar = () => {
-                if (!tabsStrip || !scrollbarTrack || !scrollbarThumb) {
-                    return;
-                }
-
-                const visibleWidth = tabsStrip.clientWidth;
-                const totalWidth = tabsStrip.scrollWidth;
-                const maxScroll = Math.max(1, totalWidth - visibleWidth);
-                const ratio = visibleWidth / totalWidth;
-                const thumbWidth = Math.max(56, Math.round(scrollbarTrack.clientWidth * ratio));
-                const thumbMaxLeft = Math.max(0, scrollbarTrack.clientWidth - thumbWidth);
-                const thumbLeft = Math.round((tabsStrip.scrollLeft / maxScroll) * thumbMaxLeft);
-
-                scrollbarThumb.style.width = `${thumbWidth}px`;
-                scrollbarThumb.style.left = `${thumbLeft}px`;
-            };
-
-            const scrollTabsToThumb = (clientX) => {
-                if (!tabsStrip || !scrollbarTrack || !scrollbarThumb) {
-                    return;
-                }
-
-                const trackRect = scrollbarTrack.getBoundingClientRect();
-                const thumbWidth = scrollbarThumb.offsetWidth;
-                const thumbMaxLeft = Math.max(0, scrollbarTrack.clientWidth - thumbWidth);
-                const pointerOffset = clamp(clientX - trackRect.left - thumbWidth / 2, 0, thumbMaxLeft);
-                const scrollMax = Math.max(1, tabsStrip.scrollWidth - tabsStrip.clientWidth);
-                tabsStrip.scrollLeft = (pointerOffset / thumbMaxLeft) * scrollMax || 0;
-            };
-
-            const updateExcelLayout = () => {
-                rowHeaders.innerHTML = '';
-                for (let index = 1; index <= rowCount; index += 1) {
-                    const rowCell = document.createElement('span');
-                    rowCell.textContent = index;
-                    rowHeaders.appendChild(rowCell);
-                }
-
-                excelSheet.style.setProperty('--excel-row-count', rowCount);
-                updateTabScrollbar();
-            };
-
-            semesterInputs.forEach((input) => {
-                input.addEventListener('change', updateExcelLayout);
-            });
-
-            tabs.forEach((tab) => {
-                tab.addEventListener('click', updateExcelLayout);
-            });
-
-            if (tabsStrip) {
-                tabsStrip.addEventListener('scroll', updateTabScrollbar);
-            }
-
-            if (scrollbarTrack) {
-                scrollbarTrack.addEventListener('click', (event) => {
-                    scrollTabsToThumb(event.clientX);
-                    updateTabScrollbar();
-                });
-            }
-
-            if (scrollbarThumb) {
-                let dragging = false;
-                let dragOffset = 0;
-
-                scrollbarThumb.addEventListener('pointerdown', (event) => {
-                    dragging = true;
-                    dragOffset = event.offsetX;
-                    scrollbarThumb.setPointerCapture(event.pointerId);
-                });
-
-                scrollbarThumb.addEventListener('pointermove', (event) => {
-                    if (!dragging || !tabsStrip || !scrollbarTrack) {
-                        return;
-                    }
-
-                    const trackRect = scrollbarTrack.getBoundingClientRect();
-                    const thumbWidth = scrollbarThumb.offsetWidth;
-                    const thumbMaxLeft = Math.max(0, scrollbarTrack.clientWidth - thumbWidth);
-                    const pointerLeft = clamp(event.clientX - trackRect.left - dragOffset, 0, thumbMaxLeft);
-                    const scrollMax = Math.max(1, tabsStrip.scrollWidth - tabsStrip.clientWidth);
-                    tabsStrip.scrollLeft = (pointerLeft / thumbMaxLeft) * scrollMax || 0;
-                    updateTabScrollbar();
-                });
-
-                const stopDragging = () => {
-                    dragging = false;
-                };
-
-                scrollbarThumb.addEventListener('pointerup', stopDragging);
-                scrollbarThumb.addEventListener('pointercancel', stopDragging);
-            }
-
-            window.addEventListener('load', updateExcelLayout);
-            window.addEventListener('resize', updateTabScrollbar);
-            updateExcelLayout();
-        })();
-    </script>
-    <script>
-        (function () {
-            const navToggle = document.getElementById('nav-toggle');
-            const navActions = document.getElementById('nav-actions');
-            navToggle.addEventListener('click', () => {
-                const isOpen = navActions.classList.toggle('nav-open');
-                navToggle.classList.toggle('is-active', isOpen);
-                navToggle.setAttribute('aria-expanded', String(isOpen));
-            });
-            navActions.querySelectorAll('.nav-links a').forEach(link => {
-                link.addEventListener('click', () => {
-                    navActions.classList.remove('nav-open');
-                    navToggle.classList.remove('is-active');
-                    navToggle.setAttribute('aria-expanded', 'false');
-                });
-            });
-        })();
-    </script>
+</main>
+<footer>
+    <div class="container">
+        <span class="prompt" aria-hidden="true">isaac@hkust ~ % _</span>
+        <a href="mailto:isaactszhinlau@gmail.com">Email</a>
+        <a href="https://github.com/isaaclau128">GitHub</a>
+        <a href="https://www.linkedin.com/in/lautszhinisaac">LinkedIn</a>
+        <a href="#top">Back to top</a>
+    </div>
+</footer>
 </body>
 </html>
